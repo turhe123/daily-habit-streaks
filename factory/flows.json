@@ -1,0 +1,40 @@
+{
+  "_comment": "BUILDER-OWNED. Steps the factory replays on the emulator. Each flow starts from a fresh launch. Step kinds: tap (visible text or content description), type (text into the focused field), back, wait_for (text must appear), shot (screenshot name, max 4 across all flows).",
+  "flows": [
+    {"name": "add-and-tick", "steps": [
+      {"wait_for": "No habits yet. Tap Add Habit to start."},
+      {"shot": "01-empty"},
+      {"tap": "Add Habit"},
+      {"tap": "Habit name"},
+      {"type": "Read"},
+      {"tap": "Save"},
+      {"wait_for": "Streak: 0 days"},
+      {"tap": "Done today: Read"},
+      {"wait_for": "Streak: 1 day"},
+      {"shot": "02-ticked"}
+    ]},
+    {"name": "duplicate-and-empty", "steps": [
+      {"wait_for": "Read"},
+      {"tap": "Add Habit"},
+      {"tap": "Habit name"},
+      {"type": "read"},
+      {"tap": "Save"},
+      {"wait_for": "Enter a different name"},
+      {"shot": "03-duplicate"},
+      {"tap": "Cancel"},
+      {"tap": "Add Habit"},
+      {"tap": "Save"},
+      {"wait_for": "Enter a name of 1 to 40 characters"},
+      {"tap": "Cancel"},
+      {"wait_for": "Streak: 1 day"}
+    ]},
+    {"name": "delete", "steps": [
+      {"tap": "Read"},
+      {"wait_for": "Current streak"},
+      {"tap": "Delete Habit"},
+      {"wait_for": "Delete this habit?"},
+      {"tap": "Delete"},
+      {"wait_for": "No habits yet. Tap Add Habit to start."}
+    ]}
+  ]
+}
